@@ -72,7 +72,7 @@ function getSupabase() {
 // Excel/Sheets).
 function sanitizeCsvField(value) {
     let str = String(value ?? '-');
-    if (/^[=+\-@]/.test(str)) {
+    if (str !== '-' && /^[=+\-@\t\r]/.test(str)) {
         str = `'${str}`;
     }
     str = str.replace(/"/g, '""');

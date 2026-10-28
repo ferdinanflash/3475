@@ -1429,3 +1429,32 @@ body:not(.admin-mode) .site-header .header-actions #admin-btn:hover{filter:brigh
 @keyframes odoShake{0%{transform:scale(1);filter:brightness(1)}30%{transform:scale(1.06);filter:brightness(1.6)}100%{transform:scale(1);filter:brightness(1)}}
 @media(max-width:600px){.counter-val.odo{font-size:1.3rem}}
 @media (prefers-reduced-motion:reduce){.odo-strip{transition:none}.counter-val.odo,.counter-card.odo-burst{animation:none}}
+
+
+/* ===== Bulk Action (President) ===== */
+.col-select{width:34px;text-align:center;padding-left:6px!important;padding-right:6px!important}
+.bulk-check{width:18px;height:18px;accent-color:#3b82f6;cursor:pointer;vertical-align:middle;margin:0}
+.bulk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:rgba(15,23,42,.6)}
+.bulk-bar[hidden]{display:none}
+.bulk-bar.has-selection{border-color:#60a5fa;background:rgba(59,130,246,.14)}
+.bulk-all-mobile{display:none;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--text-soft);cursor:pointer}
+.bulk-count{flex:1 1 140px;font-size:.84rem;font-weight:700;color:var(--text-muted)}
+.bulk-bar.has-selection .bulk-count{color:#e0efff}
+.bulk-btns{display:flex;flex-wrap:wrap;gap:6px}
+.bulk-btns button{min-height:36px;padding:0 12px;border:0;border-radius:8px;color:#fff;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.bulk-btns .btn-accept{background:#15803d}
+.bulk-btns .btn-reject{background:#b91c1c}
+.bulk-btns .btn-delete{background:var(--slate)}
+.bulk-btns .bulk-clear{background:transparent;border:1px solid var(--border);color:var(--text-muted)}
+.bulk-btns button:disabled{opacity:.4;cursor:not-allowed}
+tr.is-selected td{background:rgba(59,130,246,.12)}
+.mobile-applicant.is-selected{border-color:#60a5fa!important;background:rgba(59,130,246,.12)}
+.mobile-bulk-check{flex:0 0 auto;margin-right:8px!important}
+.mobile-applicant-top .mobile-player{flex:1 1 auto;min-width:0}
+@media (max-width:900px){
+  .bulk-all-mobile{display:inline-flex}
+  .bulk-count{flex:1 1 auto;text-align:right}
+  .bulk-btns{width:100%}
+  .bulk-btns button{flex:1 1 0;min-width:0;padding:0 8px}
+  .applicants-card.mobile-open .bulk-bar{margin:0 10px 10px}
+}

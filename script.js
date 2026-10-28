@@ -94,6 +94,7 @@ function applicantMatchesFilter(item) {
 }
 
 let isAdmin = false;
+const bulkSelected = new Set(); // applicant ids ticked for Bulk Action (President only)
 let currentStaffUsername = null;
 let transferList = [];
 let maxSlots = 35; 
@@ -793,6 +794,7 @@ async function loadTransfers() {
             
         if (error) throw error;
         transferList = data || [];
+        bulkPrune();
         updateCounters();
         renderTable();
     } catch (e) {
@@ -917,13 +919,17 @@ function renderTable() {
     if (mobileList) mobileList.innerHTML = "";
     
     if (thAction) thAction.style.display = isAdmin ? "table-cell" : "none";
+    const thSelect = document.getElementById('th-select');
+    if (thSelect) thSelect.style.display = isAdmin ? "table-cell" : "none";
+    if (!isAdmin) bulkSelected.clear();
+    updateBulkBar();
     
     if (resetBtn) {
         resetBtn.style.display = isAdmin ? "inline-block" : "none";
     }
     
     if (transferList.length === 0) {
-        const totalCols = isAdmin ? 6 : 5;
+        const totalCols = isAdmin ? 7 : 5;
         const emptyHtml = emptyStateHtml(t('noApplications'), t('noApplicationsHint'));
         tbody.innerHTML = `<tr><td colspan="${totalCols}" class="empty-cell">${emptyHtml}</td></tr>`;
         if (mobileList) mobileList.innerHTML = `<div class="mobile-empty">${emptyHtml}</div>`;
@@ -931,7 +937,7 @@ function renderTable() {
     }
     
     if (!transferList.some(applicantMatchesFilter)) {
-        const totalCols = isAdmin ? 6 : 5;
+        const totalCols = isAdmin ? 7 : 5;
         const msg = emptyStateHtml(t('noMatches'), t('noMatchesHint'), 'search');
         tbody.innerHTML = `<tr><td colspan="${totalCols}" class="empty-cell">${msg}</td></tr>`;
         if (mobileList) mobileList.innerHTML = `<div class="mobile-empty">${msg}</div>`;
@@ -961,7 +967,10 @@ function renderTable() {
         
         let badgeClass = `badge badge-${item.status.toLowerCase()}`;
         
+        const selCell = isAdmin ? `<td class="col-select"><input type="checkbox" class="bulk-check" data-id="${item.id}" ${bulkSelected.has(item.id) ? 'checked' : ''} onchange="bulkToggle(${item.id}, this.checked)" aria-label="${escapeHtml(t('bulkSelectRow', { name: item.nickname }))}"></td>` : '';
+        if (bulkSelected.has(item.id)) row.classList.add('is-selected');
         row.innerHTML = `
+            ${selCell}
             <td class="col-detail">
                 <button class="btn-view-detail" onclick="showDetailPopup(${index})">👁️</button>
             </td>
@@ -975,12 +984,12 @@ function renderTable() {
 
         if (mobileList) {
             const card = document.createElement('div');
-            card.className = 'mobile-applicant';
+            card.className = 'mobile-applicant' + (bulkSelected.has(item.id) ? ' is-selected' : '');
             const statusClass = `badge badge-${item.status.toLowerCase()}`;
             const notes = isAdmin && item.notes ? `<div class="mobile-note">📝 ${escapeHtml(item.notes)}</div>` : '';
             const adminActions = isAdmin ? `<div class="mobile-admin-actions" aria-label="Applicant actions">${item.status === 'Waiting' ? `<button type="button" class="btn btn-accept" onclick="updateStatus(${item.id}, 'Accepted')"><span class="action-icon">✓</span><span>${typeof t === 'function' ? t('accept') : 'Accept'}</span></button><button type="button" class="btn btn-reject" onclick="updateStatus(${item.id}, 'Rejected')"><span class="action-icon">×</span><span>${typeof t === 'function' ? t('reject') : 'Reject'}</span></button>` : `<button type="button" class="btn btn-delete" onclick="deleteRecord(${item.id})"><span class="action-icon">⌫</span><span>${typeof t === 'function' ? t('delete') : 'Delete'}</span></button>`}</div>` : '';
             card.innerHTML = `
-                <div class="mobile-applicant-top"><span class="mobile-player">${escapeHtml(item.nickname)}</span><span class="${statusClass}">${escapeHtml(typeof statusLabel === 'function' ? statusLabel(item.status) : item.status)}</span></div>
+                <div class="mobile-applicant-top">${isAdmin ? `<input type="checkbox" class="bulk-check mobile-bulk-check" data-id="${item.id}" ${bulkSelected.has(item.id) ? 'checked' : ''} onchange="bulkToggle(${item.id}, this.checked)" aria-label="${escapeHtml(t('bulkSelectRow', { name: item.nickname }))}">` : ''}<span class="mobile-player">${escapeHtml(item.nickname)}</span><span class="${statusClass}">${escapeHtml(typeof statusLabel === 'function' ? statusLabel(item.status) : item.status)}</span></div>
                 <div class="mobile-meta"><span>From ${escapeHtml(item.transfer_from_state)}</span><span>${escapeHtml(item.game_id)}</span><span class="mobile-fc">${furnaceBadgeHTML(item.furnace_level, true)}</span></div>
                 ${notes}
                 <div class="mobile-actions" aria-label="Applicant information actions"><button type="button" class="btn btn-view-detail" onclick="showDetailPopup(${index})"><span class="action-icon">👁</span><span>${typeof t === 'function' ? t('details') : 'Details'}</span></button><button type="button" class="btn btn-admin btn-copy-id" onclick="copyToClipboard(transferList[${index}].game_id)"><span class="action-icon">▣</span><span>${typeof t === 'function' ? t('copyId') : 'Copy ID'}</span></button></div>
@@ -1131,6 +1140,110 @@ async function updateStatus(id, newStatus) {
     } catch (err) {
         console.error('Failed altering application status:', err);
         showToast(`${t('statusUpdateFailed')}: ${err.message || err}`, 'error');
+    }
+}
+
+
+// ================= BULK ACTION (President only) =================
+// Tick several applicants, then Accept / Reject (Waiting ones) or Delete
+// (already-decided ones) in one go. Same rules as the single-row buttons:
+// accepting still goes through the accept_transfer_application RPC one by
+// one (so the quota is enforced server-side); the client only orchestrates.
+function bulkVisibleIds() { return transferList.filter(applicantMatchesFilter).map(p => p.id); }
+function bulkPrune() {
+    const ids = new Set(transferList.map(p => p.id));
+    bulkSelected.forEach(id => { if (!ids.has(id)) bulkSelected.delete(id); });
+}
+function bulkToggle(id, on) {
+    if (!isAdmin) return;
+    if (on) bulkSelected.add(id); else bulkSelected.delete(id);
+    document.querySelectorAll(`[data-id="${id}"].bulk-check`).forEach(c => {
+        c.checked = on;
+        const holder = c.closest('tr, .mobile-applicant');
+        if (holder) holder.classList.toggle('is-selected', on);
+    });
+    updateBulkBar();
+}
+function bulkToggleAll(on) {
+    if (!isAdmin) return;
+    bulkVisibleIds().forEach(id => { if (on) bulkSelected.add(id); else bulkSelected.delete(id); });
+    renderTable();
+}
+function bulkClear() { bulkSelected.clear(); renderTable(); }
+function bulkSelectedItems() {
+    // oldest first, so earlier applicants get quota slots first
+    return transferList.filter(p => bulkSelected.has(p.id)).sort((a, b) => a.id - b.id);
+}
+function updateBulkBar() {
+    const bar = document.getElementById('bulk-bar');
+    if (!bar) return;
+    const items = isAdmin ? bulkSelectedItems() : [];
+    bar.hidden = !(isAdmin && transferList.length);
+    const waiting = items.filter(p => p.status === 'Waiting').length;
+    const decided = items.length - waiting;
+    const set = (id, text, n) => { const b = document.getElementById(id); if (b) { b.textContent = text; b.disabled = n === 0; } };
+    set('bulk-accept-btn', `✓ ${t('accept')} (${waiting})`, waiting);
+    set('bulk-reject-btn', `× ${t('reject')} (${waiting})`, waiting);
+    set('bulk-delete-btn', `⌫ ${t('delete')} (${decided})`, decided);
+    const cnt = document.getElementById('bulk-count');
+    if (cnt) cnt.textContent = items.length ? t('bulkSelected', { n: items.length }) : t('bulkHint');
+    bar.classList.toggle('has-selection', items.length > 0);
+    const clear = bar.querySelector('.bulk-clear'); if (clear) clear.disabled = !items.length;
+    const visible = bulkVisibleIds();
+    const all = visible.length > 0 && visible.every(id => bulkSelected.has(id));
+    const some = visible.some(id => bulkSelected.has(id));
+    ['bulk-select-all', 'bulk-select-all-m'].forEach(id => {
+        const c = document.getElementById(id);
+        if (c) { c.checked = all; c.indeterminate = some && !all; }
+    });
+}
+let bulkBusy = false;
+async function bulkAction(kind) {
+    if (!isAdmin) { showToast(t('unauthorized'), 'error'); return; }
+    if (bulkBusy) return;
+    const client = getSupabase();
+    if (!client) return;
+    const items = bulkSelectedItems();
+    const targets = kind === 'Delete' ? items.filter(p => p.status !== 'Waiting') : items.filter(p => p.status === 'Waiting');
+    if (!targets.length) return;
+
+    const label = kind === 'Accepted' ? t('acceptVerb') : kind === 'Rejected' ? t('rejectVerb') : t('delete');
+    const msg = kind === 'Delete' ? t('bulkConfirmDelete', { n: targets.length }) : t('bulkConfirmStatus', { action: label, n: targets.length });
+    if (!confirm(msg)) return;
+
+    bulkBusy = true;
+    document.querySelectorAll('#bulk-bar button').forEach(b => b.disabled = true);
+    let ok = 0, failed = 0, quotaHit = false;
+    try {
+        if (kind === 'Delete') {
+            const ids = targets.map(p => p.id);
+            const { error } = await client.from('player_transfers').delete().in('id', ids);
+            if (error) throw error;
+            ok = ids.length;
+            targets.forEach(p => bulkSelected.delete(p.id));
+        } else if (kind === 'Rejected') {
+            const ids = targets.map(p => p.id);
+            const { error } = await client.from('player_transfers').update({ status: 'Rejected' }).in('id', ids);
+            if (error) throw error;
+            ok = ids.length;
+            targets.forEach(p => bulkSelected.delete(p.id));
+        } else {
+            for (const p of targets) {
+                const { error } = await client.rpc('accept_transfer_application', { p_transfer_id: p.id });
+                if (!error) { ok++; bulkSelected.delete(p.id); continue; }
+                if (String(error.message || '').includes('QUOTA_FULL')) { quotaHit = true; break; }
+                failed++;
+            }
+        }
+        if (quotaHit) showToast(t('bulkQuotaStopped', { ok, max: maxSlots, left: targets.length - ok - failed }), 'warning');
+        else if (failed) showToast(t('bulkPartial', { ok, failed }), 'warning');
+        else showToast(t('bulkDone', { n: ok }), 'success');
+    } catch (err) {
+        console.error('Bulk action failed:', err);
+        showToast(`${t('bulkFailed')}: ${err.message || err}`, 'error');
+    } finally {
+        bulkBusy = false;
+        await loadTransfers();
     }
 }
 
@@ -1448,13 +1561,18 @@ function exportCSV() {
         return row;
     });
     
-    const csvContent = [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+    // UTF-8 BOM ("\uFEFF") makes Excel on Windows read the file as UTF-8, so Chinese/other
+    // non-Latin nicknames display correctly instead of mojibake. CRLF = standard CSV line ending.
+    const csvContent = "\uFEFF" + [headers.map(h => `"${h}"`).join(","), ...rows.map(e => e.join(","))].join("\r\n") + "\r\n";
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = "Transfer_Players_Export.csv";
+    document.body.appendChild(a);
     a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // POPUP NOTIFICATION TOAST

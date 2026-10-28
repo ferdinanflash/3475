@@ -15,7 +15,7 @@
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#0f172a">
 
-    <link rel="stylesheet" href="portal.css?v=20">
+    <link rel="stylesheet" href="portal.css?v=21">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 </head>
@@ -333,10 +333,21 @@
                     <button type="button" class="filter-chip" data-status="Rejected" aria-pressed="false" data-i18n="statusRejected">Rejected</button>
                 </div>
             </div>
+            <div class="bulk-bar" id="bulk-bar" role="toolbar" aria-label="Bulk actions" data-i18n-aria="bulkActions" hidden>
+                <label class="bulk-all-mobile"><input type="checkbox" id="bulk-select-all-m" class="bulk-check" onchange="bulkToggleAll(this.checked)"><span data-i18n="bulkSelectAll">Select all</span></label>
+                <span class="bulk-count" id="bulk-count" aria-live="polite"></span>
+                <div class="bulk-btns">
+                    <button type="button" class="btn-accept" id="bulk-accept-btn" onclick="bulkAction('Accepted')"></button>
+                    <button type="button" class="btn-reject" id="bulk-reject-btn" onclick="bulkAction('Rejected')"></button>
+                    <button type="button" class="btn-delete" id="bulk-delete-btn" onclick="bulkAction('Delete')"></button>
+                    <button type="button" class="bulk-clear" onclick="bulkClear()" data-i18n="bulkClear">Clear</button>
+                </div>
+            </div>
             <div class="table-container">
                 <table>
                     <thead>
                         <tr>
+                            <th id="th-select" class="col-select" style="display:none;"><input type="checkbox" id="bulk-select-all" class="bulk-check" aria-label="Select all" data-i18n-aria="bulkSelectAll" onchange="bulkToggleAll(this.checked)"></th>
                             <th class="col-detail" data-i18n="view">View</th>
                             <th id="th-action" class="admin-action-head" style="display:none;" data-i18n="action">Action</th>
                             <th class="hide-mobile from-state-head" data-i18n="from">From</th>
@@ -353,10 +364,10 @@
     </div>
 </div>
 
-<script src="common.js?v=2"></script>
-<script src="script.js?v=23"></script>
+<script src="common.js?v=3"></script>
+<script src="script.js?v=25"></script>
 <script src="notifications.js?v=7"></script>
-<script src="lang.js?v=17"></script>
+<script src="lang.js?v=18"></script>
 <script src="portal.js?v=7"></script>
 
 

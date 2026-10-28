@@ -92,6 +92,82 @@ const translations = {
   }
 };
 
+// ----- Bulk Action strings (merged into the tables above) -----
+(function(){
+  const extra = {
+ "en": {
+  "bulkSelectAll": "Select all",
+  "bulkSelectRow": "Select {name}",
+  "bulkActions": "Bulk actions",
+  "bulkClear": "Clear",
+  "bulkHint": "Tick applicants to use bulk actions",
+  "bulkSelected": "{n} selected",
+  "bulkConfirmStatus": "{action} {n} selected Waiting applications?",
+  "bulkConfirmDelete": "Permanently delete {n} selected records?\n\nThis cannot be undone.",
+  "bulkDone": "{n} applications processed.",
+  "bulkPartial": "{ok} done, {failed} failed.",
+  "bulkQuotaStopped": "{ok} accepted. Quota ({max}) reached — {left} left untouched.",
+  "bulkFailed": "Bulk action failed"
+ },
+ "id": {
+  "bulkSelectAll": "Pilih semua",
+  "bulkSelectRow": "Pilih {name}",
+  "bulkActions": "Aksi massal",
+  "bulkClear": "Hapus pilihan",
+  "bulkHint": "Centang pelamar untuk aksi massal",
+  "bulkSelected": "{n} dipilih",
+  "bulkConfirmStatus": "{action} {n} aplikasi berstatus Menunggu yang dipilih?",
+  "bulkConfirmDelete": "Hapus permanen {n} data yang dipilih?\n\nTindakan ini tidak dapat dibatalkan.",
+  "bulkDone": "{n} aplikasi diproses.",
+  "bulkPartial": "{ok} berhasil, {failed} gagal.",
+  "bulkQuotaStopped": "{ok} diterima. Kuota ({max}) tercapai — {left} tidak diproses.",
+  "bulkFailed": "Aksi massal gagal"
+ },
+ "cn": {
+  "bulkSelectAll": "全选",
+  "bulkSelectRow": "选择 {name}",
+  "bulkActions": "批量操作",
+  "bulkClear": "清除",
+  "bulkHint": "勾选申请人以使用批量操作",
+  "bulkSelected": "已选 {n} 项",
+  "bulkConfirmStatus": "确定要{action}所选的 {n} 个等待中的申请吗？",
+  "bulkConfirmDelete": "确定永久删除所选的 {n} 条记录吗？\n\n此操作无法撤销。",
+  "bulkDone": "已处理 {n} 个申请。",
+  "bulkPartial": "成功 {ok} 个，失败 {failed} 个。",
+  "bulkQuotaStopped": "已接受 {ok} 个。名额（{max}）已满——{left} 个未处理。",
+  "bulkFailed": "批量操作失败"
+ },
+ "it": {
+  "bulkSelectAll": "Seleziona tutto",
+  "bulkSelectRow": "Seleziona {name}",
+  "bulkActions": "Azioni di massa",
+  "bulkClear": "Deseleziona",
+  "bulkHint": "Spunta i candidati per le azioni di massa",
+  "bulkSelected": "{n} selezionati",
+  "bulkConfirmStatus": "{action} {n} domande in attesa selezionate?",
+  "bulkConfirmDelete": "Eliminare definitivamente {n} record selezionati?\n\nQuesta azione non può essere annullata.",
+  "bulkDone": "{n} domande elaborate.",
+  "bulkPartial": "{ok} riuscite, {failed} fallite.",
+  "bulkQuotaStopped": "{ok} accettate. Quota ({max}) raggiunta — {left} non elaborate.",
+  "bulkFailed": "Azione di massa non riuscita"
+ },
+ "tl": {
+  "bulkSelectAll": "Piliin lahat",
+  "bulkSelectRow": "Piliin si {name}",
+  "bulkActions": "Bulk actions",
+  "bulkClear": "I-clear",
+  "bulkHint": "I-tick ang mga applicant para sa bulk actions",
+  "bulkSelected": "{n} napili",
+  "bulkConfirmStatus": "{action} ang {n} napiling Naghihintay na application?",
+  "bulkConfirmDelete": "Permanenteng burahin ang {n} napiling record?\n\nHindi na ito puwedeng bawiin.",
+  "bulkDone": "{n} application ang naproseso.",
+  "bulkPartial": "{ok} tagumpay, {failed} nabigo.",
+  "bulkQuotaStopped": "{ok} ang tinanggap. Naabot ang quota ({max}) — {left} ang hindi naproseso.",
+  "bulkFailed": "Nabigo ang bulk action"
+ }
+};
+  Object.keys(extra).forEach(l => { if (translations[l]) Object.assign(translations[l], extra[l]); });
+})();
 function currentLanguage(){ return localStorage.getItem(LANG_KEY) || 'en'; }
 function t(key, vars={}){
   const lang=currentLanguage();
