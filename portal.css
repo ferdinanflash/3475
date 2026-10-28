@@ -1366,7 +1366,7 @@ body:not(.admin-mode) .site-header .header-actions #admin-btn:hover{filter:brigh
    BANNER ANIMATION — layered, transform/opacity only (cheap on phones)
    ===================================================================== */
 .banner{position:relative;display:block;width:min(440px,100%);border-radius:14px;overflow:hidden;isolation:isolate;border:1px solid rgba(96,165,250,.35);box-shadow:0 8px 24px rgba(0,0,0,.5);--h:250px}
-.banner .site-logo-img{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none;aspect-ratio:1100/614;transform-origin:38% 40%;animation:bannerDrift 22s ease-in-out infinite alternate;will-change:transform}
+.banner .site-logo-img{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none;aspect-ratio:16/9;object-fit:cover}
 @media (max-width:900px){.banner{width:100%}}
 .banner-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .banner-fx>i,.fx-snow{position:absolute;display:block}
@@ -1412,7 +1412,6 @@ body:not(.admin-mode) .site-header .header-actions #admin-btn:hover{filter:brigh
 
 @media (prefers-reduced-motion:reduce){
   .banner-fx{display:none}
-  .banner .site-logo-img{animation:none}
 }
 
 /* Language select: no inner focus box; the ring lives on the wrapper (.lang-select-wrap:focus-within) */

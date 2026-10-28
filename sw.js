@@ -9,20 +9,20 @@
 //   - everything else (Supabase, CDN): never touched, always straight to network
 //
 // >>> Bump CACHE_VERSION on every deploy so old files are dropped. <<<
-const CACHE_VERSION = '2026-10-15-2';
+const CACHE_VERSION = '2026-10-28-1';
 const CACHE_NAME = `transfer3475-${CACHE_VERSION}`;
 const PRECACHE = [
     './',
     './index.html',
-    './portal.css?v=19',
+    './portal.css?v=20',
     './power-badge.webp',
-    './banner-3475.webp',
+    './banner-3475-poster.webp',
     './common.js?v=2',
     './script.js?v=23',
     './notifications.js?v=7',
     './opening-animation.js',
     './lang.js?v=17',
-    './portal.js?v=6',
+    './portal.js?v=7',
     './site.webmanifest',
     './android-chrome-192x192.png',
     './android-chrome-512x512.png',
@@ -63,6 +63,8 @@ self.addEventListener('fetch', (event) => {
 
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return; // Supabase / CDN: untouched
+
+    if (request.headers.has('range') || /\.(mp4|webm)$/i.test(url.pathname)) return; // video: let the browser stream it (206 can't be cached)
 
     if (request.mode === 'navigate') {
         event.respondWith(

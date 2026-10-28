@@ -192,3 +192,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }).observe(banner);
     }
 })();
+
+// ================= BANNER VIDEO (pause off-screen / reduced motion) =================
+(function () {
+    const v = document.querySelector('#banner video');
+    if (!v) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+        }).observe(v);
+    }
+})();
