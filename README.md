@@ -124,3 +124,11 @@ If an installed PWA continues showing old assets, close all open portal/PWA wind
 ## Deployment policy
 
 Publish the static site through the project's configured hosting workflow. **Do not deploy this repository to Vercel unless the repository owner explicitly changes this instruction.**
+
+
+## Sitemap and search indexing
+
+- XML sitemap: [https://transfer.3475.web.id/sitemap.xml](https://transfer.3475.web.id/sitemap.xml)
+- The sitemap currently lists the public portal homepage only. Admin panels, dialogs, and application records are not separate indexable URLs.
+- `robots.txt` allows public crawling and advertises the sitemap location.
+- The homepage declares `https://transfer.3475.web.id/` as its canonical URL.
