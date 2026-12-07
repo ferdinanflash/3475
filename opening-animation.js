@@ -92,7 +92,8 @@
       <div class="s3475-particles"></div>
       <div class="s3475-content">
         <div class="s3475-number">3475</div>
-        <div class="s3475-title">STATE 3475</div>\n        <div class="s3475-holiday">✦ &nbsp; MERRY CHRISTMAS &nbsp; ✦</div>
+        <div class="s3475-title">STATE 3475</div>
+        <div class="s3475-holiday">✦ &nbsp; MERRY CHRISTMAS &nbsp; ✦</div>
         <div class="s3475-line"></div>
       </div>
     `;
@@ -123,13 +124,7 @@
   function start() {
     addStyle();
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Show once per tab session. A refresh/re-render must never replay the intro.
-    try {
-      if (sessionStorage.getItem('state3475OpeningSeen') === '1') return;
-      sessionStorage.setItem('state3475OpeningSeen', '1');
-    } catch (e) {
-      // The in-memory singleton still prevents duplicate executions in this document.
-    }
+    // Replay exactly once for every full page load, including refreshes.
     createOverlay(reduceMotion ? 900 : 5600);
   }
 
