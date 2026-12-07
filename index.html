@@ -15,7 +15,7 @@
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#0f172a">
 
-    <link rel="stylesheet" href="portal.css?v=21">
+    <link rel="stylesheet" href="portal.css?v=22">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 </head>
@@ -213,6 +213,7 @@
                                 <button type="button" class="pres-menu-item" role="menuitem" onclick="presMenuAction('notes')"><span class="pm-ico" aria-hidden="true">📝</span><span data-i18n="menuSpecialNotes">Special Notes</span></button>
                                 <button type="button" class="pres-menu-item" role="menuitem" onclick="presMenuAction('info')"><span class="pm-ico" aria-hidden="true">👑</span><span data-i18n="menuPresidentInfo">President Info</span></button>
                                 <button type="button" class="pres-menu-item" role="menuitem" onclick="presMenuAction('state')"><span class="pm-ico" aria-hidden="true">📜</span><span data-i18n="aboutState">About Our State</span></button>
+                                <button type="button" class="pres-menu-item christmas-theme-menu-item" id="christmas-theme-toggle" role="menuitemcheckbox" aria-checked="false" onclick="presMenuAction('christmas')"><span class="pm-ico" aria-hidden="true">🎄</span><span id="christmas-theme-label">Christmas Theme: Off</span><span class="christmas-switch" aria-hidden="true"><span></span></span></button>
                                 <div class="pres-menu-sep" role="separator"></div>
                                 <button type="button" class="pres-menu-item pm-danger" role="menuitem" onclick="presMenuAction('logout')"><span class="pm-ico" aria-hidden="true">🚪</span><span data-i18n="logout">Logout</span></button>
                             </div>
@@ -365,7 +366,7 @@
 </div>
 
 <script src="common.js?v=3"></script>
-<script src="script.js?v=25"></script>
+<script src="script.js?v=26"></script>
 <script src="notifications.js?v=7"></script>
 <script src="lang.js?v=18"></script>
 <script src="portal.js?v=7"></script>
