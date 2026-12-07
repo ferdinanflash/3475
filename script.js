@@ -783,6 +783,7 @@ async function loadTransfers() {
         if (!settingsError && settingsData) {
             maxSlots = settingsData.max_slots;
             displaySystemSettings(settingsData);
+            applyChristmasTheme(Boolean(settingsData.christmas_theme_enabled));
         }
 
         loadFooterInfo();
@@ -1420,6 +1421,48 @@ async function handleStaffLogout() {
     showToast(t('presidentLogout'), 'info');
 }
 
+// ================= GLOBAL CHRISTMAS THEME =================
+function applyChristmasTheme(enabled) {
+    const active = Boolean(enabled);
+    document.body.classList.toggle('christmas-theme', active);
+    const control = document.getElementById('christmas-theme-toggle');
+    const label = document.getElementById('christmas-theme-label');
+    if (control) {
+        control.setAttribute('aria-checked', active ? 'true' : 'false');
+        control.classList.toggle('is-on', active);
+    }
+    if (label) label.textContent = active ? 'Christmas Theme: On' : 'Christmas Theme: Off';
+}
+
+async function toggleChristmasTheme() {
+    if (!isAdmin) return;
+    const client = getSupabase();
+    if (!client) {
+        showToast('Unable to connect to theme settings.', 'error');
+        return;
+    }
+
+    const nextValue = !document.body.classList.contains('christmas-theme');
+    const control = document.getElementById('christmas-theme-toggle');
+    if (control) control.disabled = true;
+
+    try {
+        const { error } = await client
+            .from('system_settings')
+            .update({ christmas_theme_enabled: nextValue })
+            .eq('id', '1');
+        if (error) throw error;
+
+        applyChristmasTheme(nextValue);
+        showToast(nextValue ? 'Christmas theme enabled for everyone 🎄' : 'Christmas theme disabled.', 'success');
+    } catch (error) {
+        console.error('Failed to update Christmas theme:', error);
+        showToast('Could not update Christmas theme. Please try again.', 'error');
+    } finally {
+        if (control) control.disabled = false;
+    }
+}
+
 // ================= PRESIDENT MENU (crown dropdown) =================
 // After President login the crown button becomes a dropdown that gathers every
 // President action in one place: Applicants List, Special Notes, President
@@ -1471,6 +1514,7 @@ function presMenuAction(action) {
         case 'notes': openSpecialNotesModal(); break;
         case 'info': openPresidentInfoModal(); break;
         case 'state': openStateModal(); break;
+        case 'christmas': toggleChristmasTheme(); break;
         case 'logout': handleStaffLogout(); break;
     }
 }
