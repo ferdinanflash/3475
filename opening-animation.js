@@ -1,5 +1,5 @@
 /* STATE 3475 — Opening Animation
-   Full animation on first visit; short reveal on subsequent visits.
+   Single full animation on each page load; duration adapts for reduced motion.
    Overlay only: does not alter the original page layout.
 */
 (function () {
@@ -7,6 +7,9 @@
 
   const STYLE_ID = "state-3475-opening-style";
   const OVERLAY_ID = "state-3475-opening";
+  const START_FLAG = "__state3475OpeningStarted";
+  if (window[START_FLAG]) return;
+  window[START_FLAG] = true;
 
   function addStyle() {
     if (document.getElementById(STYLE_ID)) return;
@@ -18,7 +21,7 @@
         display:flex; align-items:center; justify-content:center;
         overflow:hidden; background:#070707;
         opacity:1; visibility:visible;
-        transition:opacity .45s ease, visibility .45s ease;
+        transition:opacity .8s ease, visibility .8s ease;
       }
       #${OVERLAY_ID}.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
       #${OVERLAY_ID} .s3475-glow{
@@ -77,7 +80,8 @@
   }
 
   function createOverlay(duration) {
-    if (document.getElementById(OVERLAY_ID)) return;
+    // Remove any stale/duplicate intro overlay left by an older cached script.
+    document.querySelectorAll(`[id="${OVERLAY_ID}"]`).forEach(node => node.remove());
 
     const overlay = document.createElement("div");
     overlay.id = OVERLAY_ID;
@@ -107,12 +111,12 @@
 
     document.body.appendChild(overlay);
 
-    // Full animation only on first visit; subsequent refreshes use a short reveal.
+    // One intro per page load. Keep the full branded sequence long enough to be seen.
     window.setTimeout(function () {
       overlay.classList.add("is-hidden");
       window.setTimeout(function () {
         overlay.remove();
-      }, 500);
+      }, 850);
     }, duration);
   }
 
@@ -126,7 +130,7 @@
     } catch (e) {
       firstVisit = true;
     }
-    createOverlay(reduceMotion ? 300 : (firstVisit ? 2500 : 650));
+    createOverlay(reduceMotion ? 500 : (firstVisit ? 5600 : 4200));
   }
 
   if (document.readyState === "loading") {
