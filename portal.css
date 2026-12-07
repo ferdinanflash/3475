@@ -1458,3 +1458,37 @@ tr.is-selected td{background:rgba(59,130,246,.12)}
   .bulk-btns button{flex:1 1 0;min-width:0;padding:0 8px}
   .applicants-card.mobile-open .bulk-bar{margin:0 10px 10px}
 }
+
+
+/* ===== Mobile Applicants: keep the final applicant fully reachable =====
+   Use the modal as a viewport-height column and let only the applicant list
+   consume the remaining space. Fixed vh calculations ignored the real height
+   of the search, filters and bulk-action toolbar, clipping the last card. */
+@media (max-width:600px){
+  .applicants-card.mobile-open{
+    display:flex!important;
+    flex-direction:column!important;
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+  }
+  .applicants-card.mobile-open .applicants-header,
+  .applicants-card.mobile-open .applicants-filter,
+  .applicants-card.mobile-open .bulk-bar{
+    flex:0 0 auto!important;
+  }
+  .applicants-card.mobile-open .mobile-applicants-list{
+    display:grid!important;
+    flex:1 1 0!important;
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px))!important;
+    scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}
