@@ -9,12 +9,12 @@
 //   - everything else (Supabase, CDN): never touched, always straight to network
 //
 // >>> Bump CACHE_VERSION on every deploy so old files are dropped. <<<
-const CACHE_VERSION = '2026-12-07-3';
+const CACHE_VERSION = '2026-12-07-4';
 const CACHE_NAME = `transfer3475-${CACHE_VERSION}`;
 const PRECACHE = [
     './',
     './index.html',
-    './portal.css?v=23',
+    './portal.css?v=24',
     './power-badge.webp',
     './banner-3475-poster.webp',
     './common.js?v=3',
