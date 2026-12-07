@@ -133,9 +133,10 @@
     createOverlay(reduceMotion ? 900 : 5600);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, {once:true});
-  } else {
+  // Start synchronously as soon as body exists, before the rest of the UI paints.
+  if (document.body) {
     start();
+  } else {
+    document.addEventListener("DOMContentLoaded", start, {once:true});
   }
 })();
