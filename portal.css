@@ -1492,3 +1492,133 @@ tr.is-selected td{background:rgba(59,130,246,.12)}
     scroll-padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+
+/* =====================================================================
+   STATE 3475 — CHRISTMAS EDITION
+   Global seasonal skin controlled by the President menu.
+   ===================================================================== */
+body.christmas-theme{
+  --bg-dark:#071b16;
+  --card-dark:#102b22;
+  --surface-2:#0d241c;
+  --surface-3:#143629;
+  --text-main:#fff8e8;
+  --text-soft:#e5eadc;
+  --text-muted:#b7c9b8;
+  --border:#315846;
+  --primary:#c49a43;
+  --success:#24834d;
+  --danger:#a82e39;
+  --warning:#d49b36;
+  --focus-ring:#f5d98b;
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(190,45,57,.24),transparent 48%),
+    radial-gradient(ellipse at 100% 22%,rgba(34,115,70,.18),transparent 36%),
+    linear-gradient(180deg,#0b241b 0%,#071711 58%,#06130f 100%)!important;
+  color:var(--text-main);
+}
+body.christmas-theme::before{
+  content:"";
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  opacity:.42;
+  background-image:
+    radial-gradient(2px 2px at 18px 34px,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 78px 112px,rgba(255,239,197,.9) 98%,transparent),
+    radial-gradient(2px 2px at 142px 66px,rgba(255,255,255,.8) 98%,transparent),
+    radial-gradient(1px 1px at 206px 154px,rgba(255,239,197,.8) 98%,transparent);
+  background-size:240px 190px;
+  animation:christmas-snow-drift 22s linear infinite;
+}
+@keyframes christmas-snow-drift{from{background-position:0 0}to{background-position:0 190px}}
+body.christmas-theme .container{position:relative;z-index:2}
+body.christmas-theme .site-header,
+body.christmas-theme header{
+  border-bottom-color:rgba(214,177,91,.62)!important;
+  background:linear-gradient(110deg,rgba(10,38,27,.88),rgba(83,24,32,.42),rgba(10,38,27,.88));
+  box-shadow:0 12px 35px rgba(0,0,0,.18);
+}
+body.christmas-theme .animated-title,
+body.christmas-theme h1,
+body.christmas-theme h2,
+body.christmas-theme h3{
+  color:#ffedc1;
+  text-shadow:0 2px 18px rgba(214,177,91,.2);
+}
+body.christmas-theme .card,
+body.christmas-theme .counter-card,
+body.christmas-theme .mobile-applicant,
+body.christmas-theme .president-info-box,
+body.christmas-theme .state-card,
+body.christmas-theme .info-card{
+  background:linear-gradient(145deg,rgba(20,54,41,.97),rgba(10,34,26,.98))!important;
+  border-color:rgba(194,158,83,.34)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,244,210,.045)!important;
+}
+body.christmas-theme .counter-card{border-top:2px solid rgba(194,158,83,.7)!important}
+body.christmas-theme .btn-primary,
+body.christmas-theme .btn-admin,
+body.christmas-theme .btn-view-detail,
+body.christmas-theme .btn-copy-id,
+body.christmas-theme .mobile-view-applicants-btn{
+  border-color:rgba(226,190,111,.58)!important;
+  background:linear-gradient(135deg,#8f2936,#641d2b)!important;
+  color:#fff5dc!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.13)!important;
+}
+body.christmas-theme .btn-success-soft,
+body.christmas-theme .btn-accept{background:linear-gradient(135deg,#23804b,#145b37)!important;color:#f4fff5!important}
+body.christmas-theme .btn-danger-soft,
+body.christmas-theme .btn-reject{background:linear-gradient(135deg,#b73540,#81232e)!important;color:#fff5f2!important}
+body.christmas-theme .btn-delete{background:#80612d!important;color:#fff8e8!important}
+body.christmas-theme input,
+body.christmas-theme textarea,
+body.christmas-theme select,
+body.christmas-theme .applicants-filter input[type="search"]{
+  background:#071b15!important;color:#fff8e8!important;border-color:#496b54!important;
+}
+body.christmas-theme input::placeholder,
+body.christmas-theme textarea::placeholder{color:#a7bca9!important}
+body.christmas-theme table{color:#f8f1df}
+body.christmas-theme th{background:#163a2b!important;color:#f4d99a!important}
+body.christmas-theme td{border-color:rgba(193,161,99,.2)!important}
+body.christmas-theme tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+body.christmas-theme .bulk-bar,
+body.christmas-theme .filter-chip,
+body.christmas-theme .modal-content,
+body.christmas-theme .state-modal-content,
+body.christmas-theme .pres-menu-list{
+  background:linear-gradient(145deg,#123326,#0a2119)!important;
+  border-color:rgba(207,171,91,.42)!important;
+}
+body.christmas-theme .filter-chip[aria-pressed="true"]{background:rgba(171,48,59,.32)!important;border-color:#d49b6c!important;color:#fff0d1!important}
+body.christmas-theme .pres-menu-head{color:#f3d38c}
+body.christmas-theme .pres-menu-item{color:#fff4dc}
+body.christmas-theme .pres-menu-item:hover,
+body.christmas-theme .pres-menu-item:focus-visible{background:rgba(191,55,65,.2)}
+body.christmas-theme .pres-menu-sep{background:rgba(213,177,98,.28)}
+body.christmas-theme .badge{border-color:rgba(232,195,115,.55)}
+body.christmas-theme .site-footer,
+body.christmas-theme footer{border-color:rgba(194,158,83,.35)!important;color:#c9d6c6}
+.christmas-theme-menu-item{gap:9px!important}
+.christmas-switch{
+  margin-left:auto;flex:0 0 38px;width:38px;height:22px;padding:3px;
+  border:1px solid rgba(255,255,255,.2);border-radius:999px;
+  background:#34443b;transition:background .2s ease;
+}
+.christmas-switch>span{
+  display:block;width:14px;height:14px;border-radius:50%;
+  background:#f8e7c1;box-shadow:0 1px 4px rgba(0,0,0,.3);
+  transition:transform .2s ease;
+}
+.christmas-theme-menu-item.is-on .christmas-switch{background:#a72e3c;border-color:#e3b56c}
+.christmas-theme-menu-item.is-on .christmas-switch>span{transform:translateX(16px)}
+.christmas-theme-menu-item:disabled{opacity:.55;cursor:wait}
+@media(prefers-reduced-motion:reduce){
+  body.christmas-theme::before{animation:none}
+  .christmas-switch,.christmas-switch>span{transition:none}
+}
+@media(max-width:600px){
+  body.christmas-theme{background-attachment:scroll}
+  body.christmas-theme::before{opacity:.24}
+}
