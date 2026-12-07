@@ -123,14 +123,14 @@
   function start() {
     addStyle();
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let firstVisit = false;
+    // Show once per tab session. A refresh/re-render must never replay the intro.
     try {
-      firstVisit = !sessionStorage.getItem('state3475OpeningSeen');
+      if (sessionStorage.getItem('state3475OpeningSeen') === '1') return;
       sessionStorage.setItem('state3475OpeningSeen', '1');
     } catch (e) {
-      firstVisit = true;
+      // The in-memory singleton still prevents duplicate executions in this document.
     }
-    createOverlay(reduceMotion ? 500 : (firstVisit ? 5600 : 4200));
+    createOverlay(reduceMotion ? 900 : 5600);
   }
 
   if (document.readyState === "loading") {
