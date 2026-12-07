@@ -1860,4 +1860,4 @@ body.christmas-theme .svs-opening-number{background:linear-gradient(180deg,#fff4
 @keyframes svs-title-in{to{opacity:1;transform:translateY(0)}}
 @keyframes svs-glow-pulse{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}45%{opacity:1}100%{opacity:.7;transform:translate(-50%,-50%) scale(1.12)}}
 @keyframes svs-sparks-in{0%{opacity:0;transform:scale(.7)}35%{opacity:1}100%{opacity:.48;transform:scale(1.12)}}
-@media(prefers-reduced-motion:reduce){.svs-opening,.svs-opening *{animation:none!important}.svs-opening{transition:opacity .25s ease,visibility 0s linear .25s}}
+@media(prefers-reduced-motion:reduce){.svs-opening,.svs-opening *{animation:none!important}.svs-opening{transition:opacity .25s ease,visibility 0s linear .25s}.svs-opening-content{opacity:1;transform:none}.svs-opening-number{filter:none}.svs-opening-line{transform:scaleX(1)}.svs-opening-title{opacity:1;transform:none}.svs-opening-sparks{opacity:.25}}
