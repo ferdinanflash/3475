@@ -49,7 +49,7 @@
         text-indent:.34em;color:#f6f6f6;
         text-shadow:0 0 16px rgba(255,145,40,.65);
       }
-      #${OVERLAY_ID} .s3475-line{
+      #${OVERLAY_ID} .s3475-holiday{display:none;margin-top:12px;color:#e7cf99;font-size:clamp(10px,2vw,14px);font-weight:700;letter-spacing:.24em;text-shadow:0 0 14px rgba(193,52,65,.5)}\n      body.christmas-theme #${OVERLAY_ID} .s3475-holiday{display:block}\n      #${OVERLAY_ID} .s3475-line{
         width:0;height:2px;margin:20px auto 0;
         background:linear-gradient(90deg,transparent,#ff9b32,transparent);
         box-shadow:0 0 12px rgba(255,130,20,.8);
@@ -86,7 +86,7 @@
       <div class="s3475-particles"></div>
       <div class="s3475-content">
         <div class="s3475-number">3475</div>
-        <div class="s3475-title">STATE 3475</div>
+        <div class="s3475-title">STATE 3475</div>\n        <div class="s3475-holiday">✦ &nbsp; MERRY CHRISTMAS &nbsp; ✦</div>
         <div class="s3475-line"></div>
       </div>
     `;
