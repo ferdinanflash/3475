@@ -1710,3 +1710,70 @@ body.christmas-theme a:focus-visible{
   body.christmas-theme #state-3475-opening::before{animation:none}
   body.christmas-theme button,body.christmas-theme .filter-chip{transition:none}
 }
+
+
+/* ===== Christmas Edition: banner frame + subtle button ornaments ===== */
+body.christmas-theme .banner{
+  border:2px solid #c9a45b!important;
+  border-radius:16px!important;
+  box-shadow:0 0 0 3px rgba(20,83,54,.72),0 0 0 5px rgba(201,164,91,.38),0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(201,164,91,.22)!important;
+}
+body.christmas-theme .banner::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  z-index:4;
+  pointer-events:none;
+  border:1px solid rgba(255,232,173,.88);
+  border-radius:9px;
+  background:
+    radial-gradient(circle at 7px 7px,#f6df9c 0 2px,transparent 2.8px),
+    radial-gradient(circle at calc(100% - 7px) 7px,#f6df9c 0 2px,transparent 2.8px),
+    radial-gradient(circle at 7px calc(100% - 7px),#f6df9c 0 2px,transparent 2.8px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#f6df9c 0 2px,transparent 2.8px);
+  box-shadow:inset 0 0 12px rgba(255,232,173,.12);
+}
+body.christmas-theme .banner::after{
+  content:"✦  ✧  ✦";
+  position:absolute;
+  z-index:5;
+  top:4px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:1px 9px 2px;
+  border:1px solid rgba(238,211,143,.55);
+  border-radius:0 0 9px 9px;
+  background:linear-gradient(180deg,rgba(12,65,43,.96),rgba(12,65,43,.72));
+  color:#ffe6a3;
+  font-size:10px;
+  line-height:1.25;
+  letter-spacing:3px;
+  text-shadow:0 0 7px rgba(255,225,150,.55);
+  pointer-events:none;
+}
+body.christmas-theme .banner .banner-fx{z-index:2}
+body.christmas-theme .banner video{position:relative;z-index:1}
+body.christmas-theme button:not(.pres-menu-item):not(.modal-close):not(.filter-chip):not(.bulk-check){
+  position:relative;
+  border-color:rgba(218,190,123,.58)!important;
+  box-shadow:inset 0 1px 0 rgba(255,244,211,.12),0 3px 9px rgba(0,0,0,.22),0 0 0 1px rgba(20,83,54,.16)!important;
+}
+body.christmas-theme button:not(.pres-menu-item):not(.modal-close):not(.filter-chip):not(.bulk-check)::after{
+  content:"✦";
+  position:absolute;
+  top:3px;
+  right:6px;
+  color:rgba(255,226,160,.82);
+  font-size:9px;
+  line-height:1;
+  pointer-events:none;
+  text-shadow:0 0 5px rgba(255,224,150,.55);
+}
+body.christmas-theme button:not(.pres-menu-item):not(.modal-close):not(.filter-chip):not(.bulk-check):hover{
+  filter:brightness(1.09);
+  box-shadow:inset 0 1px 0 rgba(255,244,211,.18),0 4px 12px rgba(0,0,0,.28),0 0 10px rgba(201,164,91,.16)!important;
+}
+body.christmas-theme button:disabled::after{opacity:.25}
+@media(prefers-reduced-motion:reduce){
+  body.christmas-theme .banner::before,body.christmas-theme .banner::after{animation:none}
+}
