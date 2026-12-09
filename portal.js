@@ -49,6 +49,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Applicant search + status filter.
     const search = document.getElementById('applicant-search');
     if (search) search.addEventListener('input', () => { applicantFilter.q = search.value; renderTable(); });
+    const allianceFilter = document.getElementById('alliance-filter');
+    if (allianceFilter) allianceFilter.addEventListener('change', () => { applicantFilter.alliance = allianceFilter.value; renderTable(); });
     document.querySelectorAll('#status-filter .filter-chip').forEach(chip => {
         chip.addEventListener('click', () => {
             applicantFilter.status = chip.dataset.status;
