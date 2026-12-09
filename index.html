@@ -17,7 +17,7 @@
     <meta name="theme-color" content="#0f172a">
 
     <style id="legacy-intro-guard">#state-3475-opening,.s3475-opening{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important}</style>
-    <link rel="stylesheet" href="portal.css?v=29">
+    <link rel="stylesheet" href="portal.css?v=30">
     <script src="opening-animation.js?v=8" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -342,6 +342,7 @@
             </div>
             <div class="applicants-filter" role="search">
                 <input type="search" id="applicant-search" data-i18n-placeholder="searchApplicants" placeholder="Search nickname or Game ID..." autocomplete="off" aria-label="Search applicants">
+                <select id="alliance-filter" class="alliance-filter-select" aria-label="Filter by desired alliance"><option value="all">All alliances</option></select>
                 <div class="filter-chips" id="status-filter" role="group" aria-label="Status filter">
                     <button type="button" class="filter-chip" data-status="all" aria-pressed="true" data-i18n="filterAll">All</button>
                     <button type="button" class="filter-chip" data-status="Waiting" aria-pressed="false" data-i18n="statusWaiting">Waiting</button>
@@ -381,10 +382,10 @@
 </div>
 
 <script src="common.js?v=3"></script>
-<script src="script.js?v=26"></script>
+<script src="script.js?v=27"></script>
 <script src="notifications.js?v=7"></script>
 <script src="lang.js?v=18"></script>
-<script src="portal.js?v=7"></script>
+<script src="portal.js?v=8"></script>
 
 
 </body>
