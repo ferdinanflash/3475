@@ -1865,3 +1865,7 @@ body.christmas-theme .svs-opening-number{background:linear-gradient(180deg,#fff4
 
 /* Permanently suppress the retired intro overlay; only #svs-opening is active. */
 #state-3475-opening,.s3475-opening{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;animation:none!important}
+
+/* Desired Alliance filter in the Applicant List */
+.alliance-filter-select{flex:0 1 170px;min-width:145px;height:40px;padding:0 30px 0 12px;border-radius:10px;border:1px solid rgba(59,130,246,.32);background:#0b1424;color:#eaf1ff;font:inherit;font-size:.84rem}
+@media(max-width:900px){.applicants-card.mobile-open .alliance-filter-select{flex:1 1 100%;width:100%}}
