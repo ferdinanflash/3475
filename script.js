@@ -85,12 +85,29 @@ function formatPowerDisplay(v) {
 }
 
 // ================= APPLICANT SEARCH + STATUS FILTER =================
-const applicantFilter = { q: '', status: 'all' };
+const applicantFilter = { q: '', status: 'all', alliance: 'all' };
 function applicantMatchesFilter(item) {
     if (applicantFilter.status !== 'all' && item.status !== applicantFilter.status) return false;
+    if (applicantFilter.alliance !== 'all' && String(item.desired_alliance || '').trim().toLowerCase() !== applicantFilter.alliance) return false;
     const q = applicantFilter.q.trim().toLowerCase();
     if (!q) return true;
     return String(item.nickname || '').toLowerCase().includes(q) || String(item.game_id || '').toLowerCase().includes(q);
+}
+
+function syncDesiredAllianceFilter() {
+    const select = document.getElementById('alliance-filter');
+    if (!select) return;
+    const alliances = [...new Set(transferList.map(item => String(item.desired_alliance || '').trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+    const current = applicantFilter.alliance;
+    select.replaceChildren(new Option('All alliances', 'all'));
+    alliances.forEach(alliance => select.add(new Option(alliance, alliance.toLowerCase())));
+    if (current !== 'all' && alliances.some(alliance => alliance.toLowerCase() === current)) {
+        select.value = current;
+    } else {
+        applicantFilter.alliance = 'all';
+        select.value = 'all';
+    }
 }
 
 let isAdmin = false;
@@ -916,6 +933,7 @@ function renderTable() {
     const mobileList = document.getElementById('mobile-applicants-list');
     
     if (!tbody) return;
+    syncDesiredAllianceFilter();
     tbody.innerHTML = "";
     if (mobileList) mobileList.innerHTML = "";
     
