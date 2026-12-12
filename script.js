@@ -117,9 +117,22 @@ let transferList = [];
 let maxSlots = 35; 
 let currentSelectedPlayerId = null;
 
-document.addEventListener("DOMContentLoaded", () => {
-    // Start the public portal immediately. A slow or unavailable Auth storage
-    // must never hold the transfer list and page controls behind an await.
+document.addEventListener("DOMContentLoaded", async () => {
+    const client = getSupabase();
+    if (client) {
+        // Restore session from Supabase's own encrypted storage instead of
+        // trusting a plain localStorage flag anyone could set by hand.
+        const { data: { session } } = await client.auth.getSession();
+        applyAuthSession(session);
+
+        // Keep isAdmin in sync if the session refreshes, expires, or the
+        // user signs in/out in another tab (or on another page sharing the
+        // same Supabase project/account).
+        client.auth.onAuthStateChange((_event, session) => {
+            applyAuthSession(session);
+        });
+    }
+
     loadTransfers();
     setupRealtimeChannels();
 
@@ -129,33 +142,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (e.key === 'Enter') confirmResetTransferPhase();
         });
     }
-
-    // Restore the staff session in the background. Keep this isolated from
-    // public-page startup so a rejected getSession() cannot abort the portal.
-    let client = null;
-    try {
-        client = getSupabase();
-    } catch (error) {
-        console.warn('Supabase client initialization failed; public portal remains available.', error);
-    }
-    if (!client) return;
-
-    try {
-        client.auth.onAuthStateChange((_event, session) => {
-            try { applyAuthSession(session); }
-            catch (error) { console.warn('Unable to apply staff session state.', error); }
-        });
-    } catch (error) {
-        console.warn('Unable to subscribe to staff auth changes.', error);
-    }
-
-    Promise.resolve()
-        .then(() => client.auth.getSession())
-        .then(result => applyAuthSession(result?.data?.session || null))
-        .catch(error => {
-            console.warn('Staff session restore failed; public portal remains available.', error);
-            try { applyAuthSession(null); } catch (_) {}
-        });
 });
 
 // Applies (or clears) admin UI/state from a Supabase Auth session. This is
