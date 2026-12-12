@@ -22,7 +22,7 @@ const PRECACHE = [
     './notifications.js?v=7',
     './opening-animation.js?v=8',
     './lang.js?v=18',
-    './portal.js?v=8',
+    './portal.js?v=9',
     './site.webmanifest',
     './android-chrome-192x192.png',
     './android-chrome-512x512.png',
